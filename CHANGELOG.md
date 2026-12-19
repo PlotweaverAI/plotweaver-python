@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+Documentation: README banner. No code changes.
+
 ## 0.1.1
 
 Documentation: a models table, a full method reference (reference.md), contributing and support sections, and badges. No code changes.
