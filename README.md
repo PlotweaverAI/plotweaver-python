@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/PlotweaverAI/plotweaver-python/main/assets/banner.png" alt="PlotWeaver Python library" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="PlotWeaver Python library" width="100%"></p>
 
 # PlotWeaver Python library
 
