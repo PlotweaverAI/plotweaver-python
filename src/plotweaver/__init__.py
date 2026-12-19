@@ -25,6 +25,7 @@ from .errors import (
 )
 from .realtime import AsyncRealtimeConnection, RealtimeConnection
 from .types import (
+    ClientToken,
     ClonedVoice,
     ConsentPrompt,
     DocumentText,
@@ -76,6 +77,7 @@ __all__ = [
     "Speech",
     "Transcription",
     "TranscriptionSegment",
+    "ClientToken",
     "Translation",
     "UsageSummary",
     "Voice",

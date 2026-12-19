@@ -288,3 +288,15 @@ async def test_async_client() -> None:
     async with AsyncPlotWeaver("k", base_url=BASE, http_client=http) as c:
         r = await c.transcriptions.create(file=b"abc")
     assert r.detected_language == "pcm"
+
+
+def test_tokens_create() -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        assert r.url.path.endswith("/tokens")
+        assert r.headers["X-API-Key"] == "pw_test_key"
+        assert json.loads(r.content) == {"scopes": ["speech"], "ttl_seconds": 600}
+        return httpx.Response(201, json={"token": "pw_tmp_a.b", "expires_at": "2026-12-19T10:00:00Z",
+                                         "expires_in": 600, "scopes": ["speech"]})
+
+    t = client(handler).tokens.create(scopes=["speech"], ttl_seconds=600)
+    assert t.token == "pw_tmp_a.b" and t.scopes == ["speech"]

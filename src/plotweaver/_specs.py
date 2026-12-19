@@ -14,6 +14,7 @@ import httpx
 from ._core import FileInput, clean, file_part, form_value
 from .errors import PlotWeaverError
 from .types import (
+    ClientToken,
     ClonedVoice,
     ConsentPrompt,
     DocumentText,
@@ -129,6 +130,13 @@ def transcription_subtitles(file: FileInput, format: str, language: Optional[str
 def translation_create(text: str, source_language: str, target_language: str) -> Call[Translation]:
     return Call("POST", "/translations", _one(Translation),
                 json_body={"text": text, "source_language": source_language, "target_language": target_language})
+
+
+# --- client tokens --------------------------------------------------------------------------------------
+
+
+def token_create(scopes: Optional[List[str]], ttl_seconds: Optional[int]) -> Call[ClientToken]:
+    return Call("POST", "/tokens", _one(ClientToken), json_body=clean({"scopes": scopes, "ttl_seconds": ttl_seconds}))
 
 
 # --- voices ---------------------------------------------------------------------------------------------

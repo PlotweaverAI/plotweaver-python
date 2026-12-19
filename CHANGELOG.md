@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+Client tokens for mobile and web apps: `client.tokens.create()` mints a short-lived token on your server for your app to use in place of the key.
+
 ## 0.1.2
 
 Documentation: README banner. No code changes.

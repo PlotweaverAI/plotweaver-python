@@ -257,3 +257,12 @@ class RealtimeEvent(_Model):
     @property
     def is_final(self) -> bool:
         return self.event == "final"
+
+
+class ClientToken(_Model):
+    """A short-lived token for a mobile or web app (``client.tokens.create()``)."""
+
+    token: str
+    expires_at: str
+    expires_in: int
+    scopes: List[str] = []

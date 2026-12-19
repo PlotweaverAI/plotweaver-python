@@ -184,6 +184,17 @@ client.dubbing.download(job, "video.mp4", "sermon_en.mp4")
 
 Fix a line afterwards with `client.dubbing.correct_line(job.id, 3, text="...")`.
 
+## Tokens for mobile and web apps
+
+Your API key stays on your server. When an app needs to call PlotWeaver directly (record and transcribe on a phone, play speech in a browser), mint a short-lived token on your server and hand it to the app:
+
+```python
+token = client.tokens.create(scopes=["speech", "transcription"], ttl_seconds=600)
+return {"token": token.token}  # from your own endpoint, to your signed-in user
+```
+
+The token works like a key, but only for its scopes, for up to an hour, and is billed to the key that minted it. Revoking the key stops all of its tokens.
+
 ## More
 
 | | |

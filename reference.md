@@ -196,6 +196,12 @@ Every language, or those supporting `service`: `tts`, `tts_clone`, `asr` or `tra
 
 Usage totals and breakdowns between `start` and `end` (`YYYY-MM-DD`, default the last 30 days).
 
+## Tokens
+
+### `client.tokens.create(scopes=None, ttl_seconds=None) -> ClientToken`
+
+A short-lived token for a mobile or web app. Call it on your server, with your API key. `scopes` is any of `speech`, `transcription`, `translation`, `documents`, `voice_cloning` (default the first three); `ttl_seconds` is 60 to 3600 (default 900). `ClientToken` has `token`, `expires_at`, `expires_in` and `scopes`. The app uses `token` in place of an API key.
+
 ## Errors
 
 See [Errors](README.md#errors) in the README.

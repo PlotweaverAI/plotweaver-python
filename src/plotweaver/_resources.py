@@ -13,6 +13,7 @@ from . import _specs as S
 from ._core import FileInput
 from .errors import APITimeoutError
 from .types import (
+    ClientToken,
     ClonedVoice,
     ConsentPrompt,
     DocumentText,
@@ -296,6 +297,23 @@ class TranslationsResource(_Sync):
 class AsyncTranslationsResource(_Async):
     async def create(self, *, text: str, source_language: str, target_language: str) -> Translation:
         return await self._do(S.translation_create(text, source_language, target_language))
+
+
+# --- client tokens --------------------------------------------------------------------------------------
+
+
+class TokensResource(_Sync):
+    """Short-lived tokens for mobile and web apps. Call on your server, with your API key."""
+
+    def create(self, *, scopes: Optional[List[str]] = None, ttl_seconds: Optional[int] = None) -> ClientToken:
+        """Mint a token that works only for ``scopes`` (default speech, transcription, translation) for
+        ``ttl_seconds`` (60 to 3600, default 900), billed to this key. Give ``token.token`` to your app."""
+        return self._do(S.token_create(scopes, ttl_seconds))
+
+
+class AsyncTokensResource(_Async):
+    async def create(self, *, scopes: Optional[List[str]] = None, ttl_seconds: Optional[int] = None) -> ClientToken:
+        return await self._do(S.token_create(scopes, ttl_seconds))
 
 
 # --- voices ---------------------------------------------------------------------------------------------
