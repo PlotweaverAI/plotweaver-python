@@ -11,6 +11,8 @@ The official Python library for the [PlotWeaver](https://www.plotweaver.app) API
 
 Text to speech, voice cloning, speech to text (files and real time), translation and dubbing in Yorùbá, Hausa, Igbo, Nigerian Pidgin, Nigerian English and many more African languages.
 
+Full guide and reference: **[www.plotweaver.app/docs/sdks/python](https://www.plotweaver.app/docs/sdks/python)**
+
 ## Install
 
 ```bash
