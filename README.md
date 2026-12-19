@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/banner.png" alt="PlotWeaver Python library" width="100%"></p>
-
 # PlotWeaver Python library
+
+<p align="center"><img src="assets/banner.png" alt="PlotWeaver Python library" width="100%"></p>
 
 [![PyPI](https://img.shields.io/pypi/v/plotweaver?style=flat&labelColor=001F22&color=C5FF00)](https://pypi.org/project/plotweaver/)
 [![Python](https://img.shields.io/pypi/pyversions/plotweaver?style=flat&labelColor=001F22&color=C5FF00)](https://pypi.org/project/plotweaver/)
